@@ -16,7 +16,7 @@ class PrimeViewModel(val primeRepository: PrimeRepository = PrimeRepository()): 
     val _result : MutableStateFlow<String> = MutableStateFlow(NOT_A_PRIME_NUMBER)
     val result : StateFlow<String> = _result.asStateFlow()
 
-    fun getPrimeAndTwinPrime(num: Int)  {
+    fun getPrimeAndTwinPrime(num: String)  {
         viewModelScope.launch(context = Dispatchers.Default) {
             val primeAndTwin= primeRepository.getPrimeAndTwinPrime(num)
             _result.update { primeAndTwin }

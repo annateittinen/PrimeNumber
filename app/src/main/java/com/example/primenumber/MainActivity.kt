@@ -42,7 +42,7 @@ class MainActivity : ComponentActivity() {
 //                    )
 
                     val primeViewModel : PrimeViewModel by viewModels()
-                    val computePrime: (Int)->Unit = {
+                    val computePrime: (String)->Unit = {
                         primeViewModel.getPrimeAndTwinPrime(it)
                     }
                     var input by remember { mutableStateOf("") }
@@ -65,7 +65,7 @@ class MainActivity : ComponentActivity() {
 fun Calculate(modifier: Modifier,
               primeViewModel: PrimeViewModel,
               input: String,
-              onClick: (Int)->Unit = {},
+              onClick: (String)->Unit = {},
               onInputChange: (String)-> Unit = {}
 ) {
     val result = primeViewModel.result.collectAsStateWithLifecycle()
@@ -98,7 +98,7 @@ fun CalculatePreview() {
 fun CalculateContent(modifier: Modifier = Modifier,
                      input: String,
                      output: String,
-                     onClick: (Int)->Unit,
+                     onClick: (String)->Unit,
                      onInputChange: (String)-> Unit,
 )
 {
@@ -114,7 +114,7 @@ fun CalculateContent(modifier: Modifier = Modifier,
 
         Button(
             onClick = {
-                if (input.isNotEmpty()) onClick(input.toInt()) }
+                onClick(input) }
         ) {
             Text("Find twin prime")
         }

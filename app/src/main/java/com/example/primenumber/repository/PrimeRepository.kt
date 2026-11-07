@@ -4,7 +4,13 @@ import com.example.primenumber.Constants.NOT_A_PRIME_NUMBER
 
 class PrimeRepository {
 
-    fun getPrimeAndTwinPrime(num: Int) : String {
+    fun getPrimeAndTwinPrime(num: String) : String {
+        if (num.isEmpty()) return getPrimeAndTwinPrime(0)
+
+        return getPrimeAndTwinPrime(num.toInt())
+    }
+
+    private fun getPrimeAndTwinPrime(num: Int) : String {
         if (num.isPrime()) {
             val twinPrime = num.twinPrime()
             twinPrime?.let {

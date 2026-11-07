@@ -1,24 +1,25 @@
 package com.example.primenumber.repository
 
 import com.example.primenumber.Constants.NOT_A_PRIME_NUMBER
+import com.example.primenumber.data.PrimeResultData
 
 class PrimeRepository {
 
-    fun getPrimeAndTwinPrime(num: String) : String {
+    fun getPrimeAndTwinPrime(num: String) : PrimeResultData {
         if (num.isEmpty()) return getPrimeAndTwinPrime(0)
 
         return getPrimeAndTwinPrime(num.toInt())
     }
 
-    private fun getPrimeAndTwinPrime(num: Int) : String {
+    private fun getPrimeAndTwinPrime(num: Int) : PrimeResultData {
         if (num.isPrime()) {
             val twinPrime = num.twinPrime()
             twinPrime?.let {
-                return "$num, $it"
+                return PrimeResultData("$num, $it")
             }
-            return num.toString()
+            return PrimeResultData(num.toString())
         }
-        return NOT_A_PRIME_NUMBER
+        return PrimeResultData(NOT_A_PRIME_NUMBER)
     }
 }
 

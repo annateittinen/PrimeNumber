@@ -73,7 +73,7 @@ fun Calculate(modifier: Modifier,
     CalculateContent(
         modifier,
         input = input,
-        output = result.value,
+        output = result.value.result.output,
         onClick = onClick,
         onInputChange = onInputChange,
     )

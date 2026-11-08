@@ -1,25 +1,34 @@
 package com.example.primenumber.repository
 
-import com.example.primenumber.Constants.NOT_A_PRIME_NUMBER
 import com.example.primenumber.data.PrimeResultData
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 class PrimeRepository {
 
-    fun getPrimeAndTwinPrime(num: String) : PrimeResultData {
-        if (num.isEmpty()) return getPrimeAndTwinPrime(0)
+    suspend fun getPrimeAndTwinPrime(num: String,
+                             dispatcher: CoroutineDispatcher = Dispatchers.Default)
+    : PrimeResultData = withContext(dispatcher) {
 
-        return getPrimeAndTwinPrime(num.toInt())
+        if (num.isEmpty()) return@withContext getPrimeAndTwinPrime(0)
+
+        try {
+            return@withContext getPrimeAndTwinPrime(num.toInt())
+        } catch (e: NumberFormatException) {
+            return@withContext PrimeResultData.ExceedsMax()
+        }
     }
 
     private fun getPrimeAndTwinPrime(num: Int) : PrimeResultData {
         if (num.isPrime()) {
             val twinPrime = num.twinPrime()
             twinPrime?.let {
-                return PrimeResultData("$num, $it")
+                return PrimeResultData.Prime("$num, $it")
             }
-            return PrimeResultData(num.toString())
+            return PrimeResultData.Prime(num.toString())
         }
-        return PrimeResultData(NOT_A_PRIME_NUMBER)
+        return PrimeResultData.NotAPrime()
     }
 }
 

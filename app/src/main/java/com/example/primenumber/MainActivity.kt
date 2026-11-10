@@ -30,6 +30,8 @@ import com.example.primenumber.viewModel.PrimeViewModel
 
 class MainActivity : ComponentActivity() {
 
+    val primeViewModel : PrimeViewModel by viewModels()
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -41,19 +43,8 @@ class MainActivity : ComponentActivity() {
 //                        modifier = Modifier.padding(innerPadding)
 //                    )
 
-                    val primeViewModel : PrimeViewModel by viewModels()
-                    val computePrime: (String)->Unit = {
-                        primeViewModel.getPrimeAndTwinPrime(it)
-                    }
-                    var input by remember { mutableStateOf("") }
-
                     Calculate(modifier = Modifier.padding(innerPadding),
                         primeViewModel = primeViewModel,
-                        input = input,
-                        onClick = computePrime,
-                        onInputChange = {
-                            if (it.isDigitsOnly()) input = it
-                        }
                     )
                 }
             }
@@ -64,18 +55,18 @@ class MainActivity : ComponentActivity() {
 @Composable
 fun Calculate(modifier: Modifier,
               primeViewModel: PrimeViewModel,
-              input: String,
-              onClick: (String)->Unit = {},
-              onInputChange: (String)-> Unit = {}
 ) {
-    val result = primeViewModel.result.collectAsStateWithLifecycle()
+    val inputState = primeViewModel.input.collectAsStateWithLifecycle().value
+    val resultState = primeViewModel.result.collectAsStateWithLifecycle()
+
+    var input by remember { mutableStateOf(inputState) }
 
     CalculateContent(
         modifier,
         input = input,
-        output = result.value.result.output,
-        onClick = onClick,
-        onInputChange = onInputChange,
+        output = resultState.value.result.output,
+        onClick = { primeViewModel.getPrimeAndTwinPrime(input) },
+        onInputChange = { if (it.isDigitsOnly()) input = it  },
     )
 }
 

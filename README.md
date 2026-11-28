@@ -19,5 +19,3 @@
 
 ## Using MVVM and state hoisting for clean architecture.
 
-## Dependency injection is not yet deemed necessary to use.
-

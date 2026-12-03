@@ -1,6 +1,5 @@
 package com.example.primenumber.viewModel
 
-import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.primenumber.Constants.INPUT_DEFAULT
@@ -23,13 +22,10 @@ class PrimeViewModel(val primeRepository: PrimeRepository = PrimeRepository()): 
     val result : StateFlow<PrimeState> = _result.asStateFlow()
 
     init {
-        Log.d("test1", "PrimeViewModel init")
         getPrimeAndTwinPrime(input.value)
     }
 
     fun getPrimeAndTwinPrime(num: String)  {
-
-        Log.d("test1", "PrimeViewModel getPrimeAndTwinPrime num=$num ; input=${input.value}")
 
         _input.update { num }
 

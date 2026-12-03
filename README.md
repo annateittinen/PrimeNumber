@@ -1,3 +1,27 @@
+# PrimeNumber
+Prompt user to enter a number. Press button to check if the number is prime. If number is prime, then show the prime number as well as its twin prime (if it exists) or an error message. 
+
+### Tech stack :
+
+UI:             Kotlin, Jetpack Compose
+
+Architecture:   MVVM, Repository pattern, State hoisting
+
+Asynchronicity: Kotlin Coroutines, Kotlin Flows
+
+### Versioning :
+
+Min SDK: 29
+
+Target SDK: 37
+
+Compile SDK: 37
+
+Kotlin Version: 2.2.10
+
+Gradle Version: 9.4.1
+
+
 ## Screenshot (default) : on startup
 
 <img width="435" height="591" alt="20261114_screenshot_default" src="https://github.com/user-attachments/assets/dee00b7d-b86f-4150-8a8b-3905fca17279" />
@@ -16,6 +40,4 @@
 
 <img width="427" height="464" alt="20261109_screenshot_exceedsMaxInt" src="https://github.com/user-attachments/assets/ba7f6474-37e3-42ef-a144-197114b827b6" />
 
-
-## Using MVVM and state hoisting for clean architecture.
 
